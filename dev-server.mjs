@@ -46,7 +46,8 @@ for (const [이름, 폴더] of Object.entries(저장소들)) {
   const 사본 = join(뿌리, 이름);
   mkdirSync(join(사본, 'docs'), { recursive: true });
   const docs = join(폴더, 'docs');
-  if (existsSync(docs)) for (const f of readdirSync(docs)) if (f.endsWith('.md')) copyFileSync(join(docs, f), join(사본, 'docs', f));
+  // [관리부 작업계획 614] 도구 안내서 · 접어 둔 도구 표시(docs/도구안내.json · docs/도구표시.json — bp-도구)도 옮긴다 //
+  if (existsSync(docs)) for (const f of readdirSync(docs)) if (f.endsWith('.md') || f === '도구안내.json' || f === '도구표시.json') copyFileSync(join(docs, f), join(사본, 'docs', f));
   const 작업폴더 = join(docs, '작업');
   if (existsSync(작업폴더)) {
     mkdirSync(join(사본, 'docs', '작업'), { recursive: true });
