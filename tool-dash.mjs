@@ -49,12 +49,18 @@ export function 도구판만들기(칸, 도움) {
   // ── 한눈에: 입체 지도 · 관리 숫자 · 최근 쓴 도구 ── //
   function 지도글() {
     const 무리 = 갈래차례.map((g) => ({ g, 들: 도구들().filter((t) => t.갈래 === g) })).filter((x) => x.들.length);
+    // 가장 높은 탑이 칸 안에 들게 층 사이를 줄인다 — 높이는 도구 수에 비례한다 //
+    const 층간 = Math.min(4, 85 / Math.max(1, ...무리.map((x) => x.들.length)));
+    const 흐림 = (g) => (상태.갈래 && 상태.갈래 !== g ? ' 흐림' : '');
     const 탑 = 무리.map(({ g, 들 }) => {
-      const 층 = 들.map((_, i) => `<i style="transform:translateZ(${i * 4}px)"></i>`).join('');
-      const 미리 = 들.slice(0, 4).map((t) => 막기(t.한글이름 || t.이름)).join(' · ') + (들.length > 4 ? ` 외 ${들.length - 4}개` : '');
-      return `<button type="button" class="탑${상태.갈래 === g ? ' 고름' : ''}" data-탑="${막기(g)}" data-미리="${막기(미리)}" style="--색:${색(g)}" aria-label="${막기(g)} ${들.length}개">${층}<b style="transform:translateZ(${들.length * 4 + 6}px)">${막기(g)} ${들.length}</b></button>`;
+      const 층 = 들.map((_, i) => `<i style="transform:translateZ(${(i * 층간).toFixed(1)}px)"></i>`).join('');
+      const 미리 = 들.slice(0, 4).map((t) => t.한글이름 || t.이름).join(' · ') + (들.length > 4 ? ` 외 ${들.length - 4}개` : '');
+      return `<button type="button" class="탑${상태.갈래 === g ? ' 고름' : ''}${흐림(g)}" data-탑="${막기(g)}" data-미리="${막기(미리)}" style="--색:${색(g)}" aria-label="${막기(g)} ${들.length}개">${층}</button>`;
     }).join('');
-    return `<div class="도구지도" data-지도><div class="도구지도판">${탑}</div><div class="도구지도말" hidden></div></div>`;
+    // 탑 아래 이름표 — 지도 글씨는 기울어 읽히지 않아, 갈래 이름과 수는 바로 선 글로 탑과 같은 차례 · 같은 색으로 둔다 //
+    const 이름표 = 무리.map(({ g, 들 }) => `<button type="button" class="지도이름${흐림(g)}" data-탑="${막기(g)}" data-미리="${막기(들.slice(0, 4).map((t) => t.한글이름 || t.이름).join(' · ') + (들.length > 4 ? ` 외 ${들.length - 4}개` : ''))}"><i style="background:${색(g)}"></i>${막기(g)} <b>${들.length}</b></button>`).join('');
+    return `<div class="도구지도" data-지도><p class="도구지도뜻">갈래마다 탑 하나 · 높이는 그 갈래의 도구 수 — 탑에 올리면 든 도구가 보이고, 누르면 그 갈래만 남는다</p>`
+      + `<div class="도구지도판">${탑}</div><div class="도구지도말" hidden></div><div class="지도이름들">${이름표}</div></div>`;
   }
   function 숫자글() {
     const 표들 = 도구들().map((t) => 표(t.이름));

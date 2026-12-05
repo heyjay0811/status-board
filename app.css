@@ -320,15 +320,19 @@ html.도구열림, html.도구열림 body { overflow: hidden; }
 .도구갱신 { background: var(--머리); border: 1px solid var(--선); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 13px; }
 .도구한눈 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; margin: 8px 0 14px; }
 .도구한눈옆 { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.도구지도 { --rx: 58deg; --rz: -35deg; position: relative; height: 260px; perspective: 1000px; border: 1px solid var(--선); border-radius: 12px; background: var(--칸); overflow: hidden; }
-.도구지도판 { position: absolute; left: 50%; top: 58%; display: flex; gap: 26px; transform: translate(-50%, -50%) rotateX(var(--rx)) rotateZ(var(--rz)); transform-style: preserve-3d; transition: transform .15s ease-out; }
+.도구지도 { --rx: 58deg; --rz: -35deg; position: relative; height: 300px; perspective: 1000px; border: 1px solid var(--선); border-radius: 12px; background: var(--칸); overflow: hidden; }
+.도구지도판 { position: absolute; left: 50%; top: 60%; display: flex; gap: 26px; transform: translate(-50%, -50%) rotateX(var(--rx)) rotateZ(var(--rz)); transform-style: preserve-3d; transition: transform .15s ease-out; }
 .탑 { position: relative; width: 46px; height: 46px; padding: 0; border: 0; background: transparent; cursor: pointer; transform-style: preserve-3d; }
 .탑 i { position: absolute; inset: 0; border-radius: 4px; background: var(--색); opacity: .55; border: 1px solid rgba(255,255,255,.35); }
 .탑 i:last-of-type { opacity: 1; }
 .탑:hover i, .탑.고름 i { opacity: .9; }
 .탑.고름 i:last-of-type { outline: 3px solid var(--글); }
-.탑 b { position: absolute; left: 50%; top: 50%; white-space: nowrap; font-size: 11px; color: var(--글); transform-origin: center; translate: -50% -50%; pointer-events: none; }
-.도구지도말 { position: absolute; left: 10px; right: 10px; bottom: 8px; background: var(--바탕); border: 1px solid var(--선); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; }
+.탑.흐림, .지도이름.흐림 { opacity: .25; }
+.도구지도뜻 { position: absolute; left: 12px; right: 12px; top: 8px; margin: 0; font-size: 12px; color: var(--흐린); z-index: 1; }
+.도구지도말 { position: absolute; left: 10px; right: 10px; top: 30px; background: var(--바탕); border: 1px solid var(--선); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; z-index: 1; }
+.지도이름들 { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; z-index: 1; }
+.지도이름 { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; color: var(--글); font: inherit; font-size: 12.5px; cursor: pointer; padding: 1px 2px; }
+.지도이름 i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
 .도구숫자들 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .도구숫자 { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border: 1px solid var(--선); border-radius: 10px; background: var(--칸); color: var(--글); cursor: pointer; text-align: left; font: inherit; }
 .도구숫자 b { font-size: 22px; }
@@ -379,8 +383,8 @@ html.도구열림, html.도구열림 body { overflow: hidden; }
 @media (max-width: 899px) {
   .도구판 { padding: 10px 12px 40px; }
   .도구한눈 { grid-template-columns: minmax(0, 1fr); }
-  .도구지도 { height: 200px; }
-  .도구지도판 { gap: 14px; }
+  .도구지도 { height: 290px; }
+  .도구지도판 { gap: 14px; top: 63%; }
   .탑 { width: 30px; height: 30px; }
   .도구거르개 { top: 26px; }
   .도구몸 { grid-template-columns: minmax(0, 1fr); }
