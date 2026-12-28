@@ -13,6 +13,8 @@
 - `github.test.mjs` — GitHub 통로의 시험(`node github.test.mjs`, 공개 저장소를 실제로 읽어 보려면 `--live`를 붙인다)
 - `deliver.test.mjs` — 답 파일을 원본에 전달하기의 시험(기기 기록 · 닿음과 끝내 못 닿음 가르기 · GitHub 통로와 PC 통로의 결과)
 - `bill-parse.mjs` — 규칙안목록 규칙안과 설계실 설계안을 읽는 부품(갈 곳 · 종류 · 답 · 코멘트 · 항)
+- `cloud-link.mjs` — 「☁️ 클라우드로 열기」의 셈: 관리부 저장소의 클라우드 세션 설정(`docs/클라우드세션.json`)과 그 곳의 저장소로 Claude 새 클라우드 세션 화면의 주소를 짓는다. 환경과 저장소 묶음은 이 저장소에 적지 않는다
+- `cloud-link.test.mjs` — 클라우드로 열기 셈의 시험(`node cloud-link.test.mjs`)
 - `index.html` · `app.css` · `app.mjs` — 상황판 화면(홈 · 규칙안목록 · 설계실 · 작업). 폰 폭이면 아래 탭과 화면 전체 박스, 900px 이상이면 목록과 박스 두 칸
 - `dev-server.mjs` — 시험 서버. 진짜 저장소의 `docs/` 문서를 임시 폴더로 복사해 GitHub API 모양으로 내준다(진짜 문서는 안 바뀐다). `node dev-server.mjs` 뒤 `http://127.0.0.1:8787/?api=/api`를 열고 열쇠 칸에 아무 글자나 넣는다
 

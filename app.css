@@ -117,8 +117,18 @@ a { color: var(--강조); }
 .큰단추폴더 { font-size: 12px; color: var(--흐린); overflow-wrap: anywhere; min-height: 1.6em; }
 .곳펼침 { border-bottom: 1px solid var(--선); margin-bottom: 12px; }
 .곳펼침제목 { font-size: 15px; margin: 6px 0 8px; color: var(--강조); }
+/* [관리부 작업계획 629] 「☁ 클라우드로 열기」 — PC 앱은 곳 이름 오른쪽, 폰은 설계 칩 줄의 오른쪽 끝(bp-부서프로젝트목록 제999조). */
+/*   누를 수 없을 때는 점선 테두리로, 결과를 기다리느라 막힌 단추(흐리기만 함)와 다르게 보이고 까닭을 곁에 적는다. */
+.곳펼침머리 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0 8px; }
+.곳펼침머리 .곳펼침제목 { margin: 0; }
+.클라우드링크 { display: inline-block; text-decoration: none; white-space: nowrap; }
+.클라우드링크.꺼짐 { opacity: .6; border-style: dashed; cursor: not-allowed; }
+.클라우드링크.꺼짐:hover { border-color: var(--선); color: var(--글); }
+.클라우드묶음 { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
+.클라우드까닭 { font-size: 12px; color: var(--흐린); overflow-wrap: anywhere; }
+.칩줄 > .클라우드링크, .칩줄 > .클라우드묶음 { margin-left: auto; }
 /* 폰의 설계 칩 — 뷰어의 작업계획 목록 위(bp-설계) */
-.칩줄 { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+.칩줄 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
 .설계칩 { font-size: 12px; padding: 2px 10px; border-radius: 12px; border: 1px solid var(--선); background: var(--칸); color: var(--글); cursor: pointer; }
 .설계칩.켜짐 { border-color: var(--강조); color: var(--강조); font-weight: 600; }
 /* 설계 모듈 카드 — 환경 목록 카드와 같은 모양(테두리·머리 바탕·▸)으로 늘어선다. 카드 → 조 제목 → 항(bp-설계) */
