@@ -44,17 +44,15 @@ const 풀이 = new URL(r.주소).searchParams;
 
 console.log('③ 휴대폰 앱이 받는 주소 짓기');
 let p = 클라우드폰주소(s, 'app');
-확인('앱 주소는 claude.ai/code/new이고 저장소는 그 곳 하나만 싣는다', p.주소.startsWith('https://claude.ai/code/new?repo=acme/app&environment=env_1&q=') && p.저장소들.join() === 'app', p.주소);
+확인('앱 주소는 claude.ai/code/new이고 저장소는 그 곳 하나만 싣는다', p.주소 === 'https://claude.ai/code/new?repo=acme/app&environment=env_1' && p.저장소들.join() === 'app', p.주소);
 확인('저장소 여럿을 싣는 칸(repositories)과 쉼표는 없다', !p.주소.includes('repositories') && !p.주소.includes('%2C') && !p.주소.includes(','), p.주소);
-확인('빈칸은 +가 아니라 %20으로 적는다', !p.주소.includes('+') && p.주소.includes('%20'), p.주소);
 let 폰풀이 = new URL(p.주소).searchParams;
-확인('주소를 다시 풀면 저장소 · 환경 · 첫 말이 그대로 나온다', 폰풀이.get('repo') === 'acme/app' && 폰풀이.get('environment') === 'env_1' && 폰풀이.get('q') === p.첫말, [...폰풀이]);
-확인('첫 말은 나머지 저장소를 모두 적고 그 곳의 저장소는 붙일 것에 넣지 않는다', p.붙일.join() === 'book,mgmt,board' && p.첫말.includes('acme의 다른 저장소 3개를 이 세션에 붙여라: book · mgmt · board'), p);
-확인('첫 말은 「시킬 일: 」로 끝나 사용자가 이어 적는다', p.첫말.endsWith('\n시킬 일: '), p.첫말);
+확인('주소를 다시 풀면 저장소와 환경이 그대로 나오고 채울 말(q · prompt)은 없다', 폰풀이.get('repo') === 'acme/app' && 폰풀이.get('environment') === 'env_1' && 폰풀이.get('q') === null && 폰풀이.get('prompt') === null, [...폰풀이]);
+확인('함께 고를 저장소는 앱 주소에 싣지 않는다', !['book', 'mgmt', 'board'].some((x) => p.주소.includes(x)), p.주소);
 p = 클라우드폰주소(s, 'mgmt');
-확인('함께 고를 저장소에 든 곳은 붙일 것에서 빠진다', p.붙일.join() === 'book,board' && p.주소.includes('repo=acme/mgmt&') && p.첫말.includes('2개'), p);
+확인('함께 고를 저장소에 든 곳도 그 곳 하나만 싣는다', p.주소 === 'https://claude.ai/code/new?repo=acme/mgmt&environment=env_1' && p.저장소들.join() === 'mgmt', p);
 p = 클라우드폰주소(클라우드설정읽기(설정글({ 환경: '일공일 시험' })), 'app');
-확인('환경 이름의 한글과 빈칸은 인코딩된다', p.주소.includes('&environment=%EC%9D%BC%EA%B3%B5%EC%9D%BC%20%EC%8B%9C%ED%97%98&'), p.주소);
+확인('환경 이름의 한글과 빈칸은 %20으로 인코딩된다', p.주소.endsWith('&environment=%EC%9D%BC%EA%B3%B5%EC%9D%BC%20%EC%8B%9C%ED%97%98') && !p.주소.includes('+'), p.주소);
 확인('설정이 까닭이면 그 까닭을 그대로 준다', 클라우드폰주소({ 까닭: '못 읽음' }, 'app').까닭 === '못 읽음' && !!클라우드폰주소(null, 'app').까닭);
 확인('곳의 저장소 이름이 꼴에 안 맞거나 비밀 저장소면 주소를 짓지 않는다', !!클라우드폰주소(s, 'a/b').까닭 && /비밀 저장소/.test(클라우드폰주소(s, 'secrets').까닭 || ''));
 
