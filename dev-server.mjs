@@ -76,7 +76,7 @@ const 전역 = join(homedir(), '.claude');
 for (const d of readdirSync(join(전역, 'skills'))) 사본두기('claude-config', `skills/${d}/SKILL.md`, join(전역, 'skills', d, 'SKILL.md'));
 for (const f of readdirSync(join(전역, 'agents'), { recursive: true })) if (String(f).endsWith('.md')) 사본두기('claude-config', `agents/${String(f).replaceAll('\\', '/')}`, join(전역, 'agents', String(f)));
 for (const f of readdirSync(join(전역, 'output-styles'))) if (f.endsWith('.md')) 사본두기('claude-config', `output-styles/${f}`, join(전역, 'output-styles', f));
-console.log(`[시험 서버] 사본을 만들었다 —${Object.keys(저장소들).length}곳 → ${뿌리}`);
+console.log(`[시험 서버] 사본을 만들었다 — ${Object.keys(저장소들).length}곳 → ${뿌리}`);
 
 const 지문 = (글) => createHash('sha1').update(글).digest('hex');
 const 모든파일 = (폴더) => readdirSync(폴더, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? 모든파일(join(폴더, d.name)) : [join(폴더, d.name)]);
