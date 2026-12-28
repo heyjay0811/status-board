@@ -1,6 +1,6 @@
 // 클라우드로 열기 셈 `cloud-link.mjs`의 시험 — 설정 읽기와 주소 짓기를 본다. //
 // 따르는 설계: 관리부 설계 bp-부서프로젝트목록 제999조(시험 중인 설계) — [관리부 작업계획 629]. //
-import { 클라우드설정경로, 클라우드설정읽기, 클라우드주소 } from './cloud-link.mjs';
+import { 클라우드설정경로, 클라우드설정읽기, 클라우드주소, 클라우드폰주소 } from './cloud-link.mjs';
 
 let 통과 = 0, 실패 = 0;
 const 확인 = (이름, 조건, 실제) => {
@@ -41,6 +41,22 @@ const 풀이 = new URL(r.주소).searchParams;
 확인('설정이 없으면 까닭', !!클라우드주소(null, 'app').까닭);
 확인('곳의 저장소 이름이 꼴에 안 맞으면 까닭', !!클라우드주소(s, 'a/b').까닭 && !!클라우드주소(s, '').까닭 && !!클라우드주소(s, undefined).까닭);
 확인('비밀 저장소인 곳은 주소를 짓지 않는다', /비밀 저장소/.test(클라우드주소(s, 'secrets').까닭 || ''));
+
+console.log('③ 휴대폰 앱이 받는 주소 짓기');
+let p = 클라우드폰주소(s, 'app');
+확인('앱 주소는 claude.ai/code/new이고 저장소는 그 곳 하나만 싣는다', p.주소.startsWith('https://claude.ai/code/new?repo=acme/app&environment=env_1&q=') && p.저장소들.join() === 'app', p.주소);
+확인('저장소 여럿을 싣는 칸(repositories)과 쉼표는 없다', !p.주소.includes('repositories') && !p.주소.includes('%2C') && !p.주소.includes(','), p.주소);
+확인('빈칸은 +가 아니라 %20으로 적는다', !p.주소.includes('+') && p.주소.includes('%20'), p.주소);
+let 폰풀이 = new URL(p.주소).searchParams;
+확인('주소를 다시 풀면 저장소 · 환경 · 첫 말이 그대로 나온다', 폰풀이.get('repo') === 'acme/app' && 폰풀이.get('environment') === 'env_1' && 폰풀이.get('q') === p.첫말, [...폰풀이]);
+확인('첫 말은 나머지 저장소를 모두 적고 그 곳의 저장소는 붙일 것에 넣지 않는다', p.붙일.join() === 'book,mgmt,board' && p.첫말.includes('acme의 다른 저장소 3개를 이 세션에 붙여라: book · mgmt · board'), p);
+확인('첫 말은 「시킬 일: 」로 끝나 사용자가 이어 적는다', p.첫말.endsWith('\n시킬 일: '), p.첫말);
+p = 클라우드폰주소(s, 'mgmt');
+확인('함께 고를 저장소에 든 곳은 붙일 것에서 빠진다', p.붙일.join() === 'book,board' && p.주소.includes('repo=acme/mgmt&') && p.첫말.includes('2개'), p);
+p = 클라우드폰주소(클라우드설정읽기(설정글({ 환경: '일공일 시험' })), 'app');
+확인('환경 이름의 한글과 빈칸은 인코딩된다', p.주소.includes('&environment=%EC%9D%BC%EA%B3%B5%EC%9D%BC%20%EC%8B%9C%ED%97%98&'), p.주소);
+확인('설정이 까닭이면 그 까닭을 그대로 준다', 클라우드폰주소({ 까닭: '못 읽음' }, 'app').까닭 === '못 읽음' && !!클라우드폰주소(null, 'app').까닭);
+확인('곳의 저장소 이름이 꼴에 안 맞거나 비밀 저장소면 주소를 짓지 않는다', !!클라우드폰주소(s, 'a/b').까닭 && /비밀 저장소/.test(클라우드폰주소(s, 'secrets').까닭 || ''));
 
 console.log(`\n통과 ${통과} · 실패 ${실패}`);
 process.exit(실패 ? 1 : 0);
