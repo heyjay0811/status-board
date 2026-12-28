@@ -220,6 +220,7 @@ export function 규칙글자리(자리) {
   const 첫 = String(자리 ?? '').split(' · ')[0].trim();
   if (/^rulebook\/\S+$/.test(첫)) return { 저장소: 'management', 경로: `${첫}.md` };
   if (첫 === '~/.claude/CLAUDE.md') return { 저장소: 'claude-config', 경로: 'CLAUDE.md' };
+  if (/^~\/\.claude\/output-styles\/[^/\s]+\.md$/.test(첫)) return { 저장소: 'claude-config', 경로: 첫.slice('~/.claude/'.length) };
   if (첫 === 'D:/1code/CLAUDE.md') return { 저장소: 'yessoftbook', 경로: 'CLAUDE.md' };
   if (/^관리부 제\d/.test(첫)) return { 저장소: 'management', 경로: 'CLAUDE.md' };
   if (/^skills\/[^/\s]+$/.test(첫)) return { 저장소: 'claude-config', 경로: `${첫}/SKILL.md` };
