@@ -146,14 +146,12 @@ details.묶음상자 { border-left: 4px solid var(--강조); padding-left: 12px;
 details.묶음상자 details.자리작은 { margin-left: 14px; }
 details.묶음상자 details.자리작은 > summary { font-size: 12px; }
 .자리수 { font-size: 12px; color: var(--흐린); font-weight: 400; }
-.지도줄 { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--선); font-size: 14px; }
+.지도줄 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 8px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--선); font-size: 14px; }
 .지도이름 { font-weight: 600; overflow-wrap: anywhere; }
-.지도표시 { display: flex; gap: 4px; }
 .지도때, .지도자리 { grid-column: 1 / -1; }
 .지도글 { color: var(--흐린); font-size: 13px; overflow-wrap: anywhere; }
 .지도부르기::before { content: ' · '; }
 .지도자리 { color: var(--흐린); font-size: 12px; overflow-wrap: anywhere; }
-.규칙단추줄 { padding: 8px 0 0; }
 .지도분량 { color: var(--흐린); font-size: 12px; font-weight: 400; white-space: nowrap; }
 .지도칸머리 { display: none; }
 .지도누름 { padding: 0; border: 0; background: none; color: var(--강조); font-family: inherit; font-size: inherit; text-align: left; cursor: pointer; }
@@ -161,15 +159,12 @@ details.묶음상자 details.자리작은 > summary { font-size: 12px; }
 .지도두칸 .목록칸 { container: 지도목록 / inline-size; }
 /* 목록 칸이 넉넉하면 한 규칙이 칸으로 나뉜 한 줄이다 — 칸 폭을 글자에 맞춰 고정해 화면이 넓어도 벌어지지 않고 목적이 달라도 칸이 맞는다(bp-규칙지도) */
 @container 지도목록 (min-width: 44rem) {
-  .지도줄 { grid-template-columns: 13rem 7rem 11rem 13rem minmax(0, 1fr); max-width: 56rem; padding: 3px 0; }
+  .지도줄 { grid-template-columns: 10rem 15.5rem 15.5rem minmax(0, 1fr); max-width: 56rem; padding: 3px 0; }
   .지도때 { display: contents; }
   .지도자리 { grid-column: auto; }
   .지도부르기::before { content: none; }
   .지도칸머리 { display: grid; color: var(--흐린); font-size: 12px; border-top: 0; }
 }
-.딱지.지도옮김 { border-color: var(--바꿈); color: var(--바꿈); }
-.딱지.지도버림 { border-color: var(--지움); color: var(--지움); }
-.딱지.지도확인 { border-color: var(--더함); color: var(--더함); }
 .줄 { display: flex; gap: 8px; align-items: flex-start; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--선); padding: 10px 4px; cursor: pointer; }
 .줄.열림 { background: var(--칸); }
 .줄 .제목 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
